@@ -13,19 +13,32 @@ Return ONLY valid JSON — no explanation, no markdown fences, no preamble.
 Required JSON schema:
 {
     "vendor_name": string,
+    "dealer_name": string or null,
     "invoice_number": string,
-    "invoice_date": string (YYYY-MM-DD),
+    "order_id": string or null,
+    "invoice_date": string (YYYY-MM-DD) or null,
+    "order_date": string (YYYY-MM-DD) or null,
     "due_date": string (YYYY-MM-DD) or null,
+    "ship_mode": string or null,
+    "customer_name": string or null,
+    "postal_code": string or null,
+    "country": string or null,
     "currency": string (e.g. "USD", "EUR", "MNT"),
     "subtotal": number or null,
+    "discount_percent": number or null,
+    "discount_amount": number or null,
     "tax": number or null,
-    "total_amount": number,
+    "shipping_cost": number or null,
+    "total_amount": number or null,
+    "balance_due": number or null,
     "line_items": [
         {
+            "product_id": string or null,
+            "sub_category": string or null,
             "description": string,
             "quantity": number or null,
             "unit_price": number or null,
-            "total": number
+            "total": number or null
         }
     ]
 }
@@ -36,6 +49,10 @@ Rules:
 - Currency should be a 3-letter ISO code.
 - All monetary amounts should be numbers (no currency symbols).
 - line_items should contain every line item found. If none, use an empty list.
+- dealer_name is the seller/supplier name if different from vendor_name.
+- ship_mode is the shipping method (e.g. "First Class", "Standard", "Express").
+- balance_due is the remaining amount owed (may differ from total if partial payment made).
+- discount_percent is the percentage (e.g. 10 for 10%), discount_amount is the monetary value.
 
 Invoice text:
 """

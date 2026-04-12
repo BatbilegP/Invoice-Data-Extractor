@@ -21,14 +21,26 @@ def invoices_to_excel(invoices: list[dict[str, Any]]) -> bytes:
         if inv.get("extraction_error"):
             summary_rows.append(
                 {
+                    "file_name": inv.get("_filename", ""),
                     "vendor_name": inv.get("vendor_name", "EXTRACTION FAILED"),
+                    "dealer_name": None,
                     "invoice_number": "",
+                    "order_id": None,
                     "invoice_date": "",
-                    "due_date": "",
+                    "order_date": None,
+                    "due_date": None,
+                    "ship_mode": None,
+                    "customer_name": None,
+                    "postal_code": None,
+                    "country": None,
                     "currency": "",
                     "subtotal": None,
+                    "discount_percent": None,
+                    "discount_amount": None,
                     "tax": None,
+                    "shipping_cost": None,
                     "total_amount": None,
+                    "balance_due": None,
                     "error": inv.get("extraction_error", ""),
                 }
             )
@@ -36,14 +48,26 @@ def invoices_to_excel(invoices: list[dict[str, Any]]) -> bytes:
 
         summary_rows.append(
             {
+                "file_name": inv.get("_filename", ""),
                 "vendor_name": inv.get("vendor_name", ""),
+                "dealer_name": inv.get("dealer_name"),
                 "invoice_number": inv.get("invoice_number", ""),
+                "order_id": inv.get("order_id"),
                 "invoice_date": inv.get("invoice_date", ""),
-                "due_date": inv.get("due_date", ""),
+                "order_date": inv.get("order_date"),
+                "due_date": inv.get("due_date"),
+                "ship_mode": inv.get("ship_mode"),
+                "customer_name": inv.get("customer_name"),
+                "postal_code": inv.get("postal_code"),
+                "country": inv.get("country"),
                 "currency": inv.get("currency", ""),
                 "subtotal": inv.get("subtotal"),
+                "discount_percent": inv.get("discount_percent"),
+                "discount_amount": inv.get("discount_amount"),
                 "tax": inv.get("tax"),
+                "shipping_cost": inv.get("shipping_cost"),
                 "total_amount": inv.get("total_amount"),
+                "balance_due": inv.get("balance_due"),
                 "error": "",
             }
         )
@@ -51,8 +75,11 @@ def invoices_to_excel(invoices: list[dict[str, Any]]) -> bytes:
         for item in inv.get("line_items", []):
             line_item_rows.append(
                 {
+                    "file_name": inv.get("_filename", ""),
                     "invoice_number": inv.get("invoice_number", ""),
                     "vendor_name": inv.get("vendor_name", ""),
+                    "product_id": item.get("product_id"),
+                    "sub_category": item.get("sub_category"),
                     "description": item.get("description", ""),
                     "quantity": item.get("quantity"),
                     "unit_price": item.get("unit_price"),

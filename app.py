@@ -15,9 +15,14 @@ st.set_page_config(page_title="Invoice Data Extractor", page_icon="📄", layout
 st.title("📄 Invoice Data Extractor")
 st.caption("Upload PDF invoices → get structured data in Excel.")
 
-# ── Sidebar: License key ──────────────────────────────────────────────────────
+# ── Free-trial usage tracking via session state ───────────────────────────────
 
 FREE_LIMIT = 3  # free extractions before requiring a license
+
+if "free_usage" not in st.session_state:
+    st.session_state.free_usage = 0
+
+# ── Sidebar: License key ──────────────────────────────────────────────────────
 
 st.sidebar.header("License")
 license_key = st.sidebar.text_input(
@@ -36,12 +41,11 @@ if license_key:
         st.sidebar.error(license_info.get("error", "Invalid license key."))
         license_info = None
 else:
-    st.sidebar.info(f"Free trial: up to {FREE_LIMIT} documents, no key needed.")
-
-# ── Free-trial usage tracking via session state ───────────────────────────────
-
-if "free_usage" not in st.session_state:
-    st.session_state.free_usage = 0
+    remaining_free = FREE_LIMIT - st.session_state.free_usage
+    st.sidebar.info(
+        f"Free trial: **{remaining_free}/{FREE_LIMIT}** extractions remaining. "
+        f"Enter a license key for more."
+    )
 
 # ── Main: File uploader ──────────────────────────────────────────────────────
 
@@ -115,10 +119,21 @@ if uploaded_files and st.button("Extract Data", type="primary"):
                 {
                     "File": inv.get("_filename", ""),
                     "Vendor": inv.get("vendor_name", ""),
+                    "Dealer": inv.get("dealer_name", ""),
+                    "Customer": inv.get("customer_name", ""),
                     "Invoice #": inv.get("invoice_number", ""),
-                    "Date": inv.get("invoice_date", ""),
-                    "Total": inv.get("total_amount", ""),
+                    "Order ID": inv.get("order_id", ""),
+                    "Invoice Date": inv.get("invoice_date", ""),
+                    "Order Date": inv.get("order_date", ""),
+                    "Ship Mode": inv.get("ship_mode", ""),
                     "Currency": inv.get("currency", ""),
+                    "Subtotal": inv.get("subtotal", ""),
+                    "Discount %": inv.get("discount_percent", ""),
+                    "Discount Amt": inv.get("discount_amount", ""),
+                    "Tax": inv.get("tax", ""),
+                    "Shipping": inv.get("shipping_cost", ""),
+                    "Total": inv.get("total_amount", ""),
+                    "Balance Due": inv.get("balance_due", ""),
                 }
             )
         st.dataframe(preview_data, use_container_width=True)
