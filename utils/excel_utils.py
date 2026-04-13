@@ -44,6 +44,7 @@ def invoices_to_excel(invoices: list[dict[str, Any]]) -> bytes:
                 "subtotal": inv.get("subtotal"),
                 "tax": inv.get("tax"),
                 "total_amount": inv.get("total_amount"),
+                "confidence": inv.get("confidence", {}).get("overall"),
                 "error": "",
             }
         )
