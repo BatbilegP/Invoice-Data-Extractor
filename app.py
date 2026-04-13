@@ -25,10 +25,21 @@ FREE_LIMIT = 3
 
 COLUMN_TO_KEY = {
     "Vendor": "vendor_name",
+    "Dealer": "dealer_name",
+    "Customer": "customer_name",
     "Invoice #": "invoice_number",
-    "Date": "invoice_date",
-    "Total": "total_amount",
+    "Order ID": "order_id",
+    "Invoice Date": "invoice_date",
+    "Order Date": "order_date",
+    "Ship Mode": "ship_mode",
     "Currency": "currency",
+    "Subtotal": "subtotal",
+    "Discount %": "discount_percent",
+    "Discount Amt": "discount_amount",
+    "Tax": "tax",
+    "Shipping": "shipping_cost",
+    "Total": "total_amount",
+    "Balance Due": "balance_due",
 }
 
 
@@ -344,10 +355,21 @@ def render_extraction_tool() -> None:
                     {
                         "File": inv.get("_filename", ""),
                         "Vendor": inv.get("vendor_name", ""),
+                        "Dealer": inv.get("dealer_name", ""),
+                        "Customer": inv.get("customer_name", ""),
                         "Invoice #": inv.get("invoice_number", ""),
-                        "Date": inv.get("invoice_date", ""),
-                        "Total": inv.get("total_amount", ""),
+                        "Order ID": inv.get("order_id", ""),
+                        "Invoice Date": inv.get("invoice_date", ""),
+                        "Order Date": inv.get("order_date", ""),
+                        "Ship Mode": inv.get("ship_mode", ""),
                         "Currency": inv.get("currency", ""),
+                        "Subtotal": inv.get("subtotal", ""),
+                        "Discount %": inv.get("discount_percent", ""),
+                        "Discount Amt": inv.get("discount_amount", ""),
+                        "Tax": inv.get("tax", ""),
+                        "Shipping": inv.get("shipping_cost", ""),
+                        "Total": inv.get("total_amount", ""),
+                        "Balance Due": inv.get("balance_due", ""),
                         "Confidence": _format_confidence(inv),
                     }
                 )
